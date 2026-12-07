@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel · Pal Sr Antojo</title>
+<style>
+:root{--or:#FF7F46;--br:#4B2415;--cr:#FFF6EC;--sky:#BFE4F8}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:var(--sky);color:var(--br);max-width:900px;margin:auto;padding:1rem}
+h1{font-size:2rem;margin:.2rem 0}h2,h3{margin:.2rem 0}.c{background:var(--cr);border:2px solid var(--br);border-radius:18px;padding:1rem;margin:.8rem 0}
+button,input,select{font:inherit;padding:.55rem .8rem;border-radius:12px;border:2px solid var(--br);background:#fff;color:var(--br)}
+input{width:100%;margin:.2rem 0 .6rem}.b{background:var(--br);color:#fff;font-weight:700;cursor:pointer;border-radius:99px}.b.o{background:var(--or)}.b.g{background:transparent;color:var(--br)}
+.tabs{display:flex;gap:.5rem;margin:.6rem 0;flex-wrap:wrap}.m{font-weight:700;background:#FFC83D;padding:.5rem .8rem;border-radius:12px;margin-top:.6rem}
+.r{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.4rem 0;border-bottom:1px dashed #4b241555}.r span{flex:1;min-width:140px}.r input{width:90px;margin:0}.r input[type=checkbox]{width:auto}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}.k .c{margin:0}.k h2{font-size:1.9rem}small{opacity:.8}
+.o{border-left:8px solid #ccc}.o.pendiente,.o.pagado{border-left-color:#FFC83D}.o.preparando{border-left-color:#1F5FD6}.o.listo{border-left-color:#2fb457}.o.entregado,.o.cancelado{opacity:.6}
+.st{background:#FFC83D;border-radius:99px;padding:.1rem .6rem;font-weight:800;font-size:.8rem}
+.bars{display:flex;align-items:flex-end;gap:4px;height:180px;margin-top:.6rem}.bc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;height:100%;text-align:center}
+.bw{flex:1;display:flex;align-items:flex-end;width:100%}.bc i{display:block;width:100%;background:var(--or);border-radius:6px 6px 0 0;min-height:2px}.bc small{font-size:.7rem}
+.hb{display:grid;grid-template-columns:120px 1fr 36px;gap:.5rem;align-items:center;font-size:.9rem;margin:.3rem 0}.hb div{background:#fff;border-radius:99px;height:14px;overflow:hidden}.hb i{display:block;height:100%;background:var(--or)}
+.ob{flex-basis:100%;font-size:.9rem}.ob label{margin-right:.9rem;white-space:nowrap}
+[hidden]{display:none!important}
+</style></head><body>
+<h1>Pal Sr Antojo · Panel</h1>
+
+<div id="auth" class="c">
+<div class="tabs"><button class="b" id="tIn">Entrar</button><button class="b g" id="tUp">Registrarme como personal</button></div>
+<form id="af">
+<div id="fUp" hidden><label>Nombre<input id="an" autocomplete="name"></label>
+<label>Código de registro (te lo da el dueño)<input id="ac" autocomplete="off"></label></div>
+<label>Correo<input id="ae" type="email" required autocomplete="email"></label>
+<label>Contraseña (mínimo 6)<input id="ap" type="password" minlength="6" required></label>
+<button class="b o" id="ab">Entrar</button>
+</form><p class="m" id="am" hidden></p></div>
+
+<div id="app" hidden>
+<div class="c" style="display:flex;justify-content:space-between;align-items:center;gap:.5rem"><b id="who"></b><button class="b" id="out">Cerrar sesión</button></div>
+<div class="tabs"><button class="b" data-t="S" id="tS" hidden>Resumen</button><button class="b" data-t="P">Pedidos</button><button class="b" data-t="M">Menú</button></div>
+<p class="m" id="pm" hidden></p>
+<div id="L"></div></div>
+
+<script>
+const API='http://localhost:3000/api'; // Al publicar, cambia por la URL real de tu backend
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STAFF=['staff','admin'],$m=n=>'$'+Math.round(n||0).toLocaleString('es-MX');
+let up=false,tab='P',filt='act',timer,known=null,all=[];
+async function api(p,o={}){const t=ld('token');let r;try{r=await fetch(API+p,{...o,headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})}})}catch{throw new Error('Sin conexión con el servidor')}
+const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'Error');e.status=r.status;throw e}return j}
+const note=(el,t)=>{el.textContent=t;el.hidden=!t};
+function mode(u){up=u;$('#fUp').hidden=!u;$('#ac').required=u;$('#an').required=u;$('#ab').textContent=u?'Crear cuenta de personal':'Entrar';$('#tIn').className='b'+(u?' g':'');$('#tUp').className='b'+(u?'':' g')}
+$('#tIn').onclick=()=>mode(false);$('#tUp').onclick=()=>mode(true);
+$('#af').onsubmit=async e=>{e.preventDefault();note($('#am'),'');
+try{const j=await api(up?'/auth/signup':'/auth/login',{method:'POST',body:JSON.stringify({name:$('#an').value,email:$('#ae').value,password:$('#ap').value,code:$('#ac').value})});
+localStorage.setItem('token',JSON.stringify(j.token));localStorage.setItem('me',JSON.stringify(j.user));e.target.reset();show()}catch(x){note($('#am'),x.message)}};
+$('#out').onclick=()=>{localStorage.removeItem('token');localStorage.removeItem('me');show()};
+function show(){const u=ld('me'),ok=u&&ld('token')&&STAFF.includes(u.role);clearInterval(timer);known=null;
+$('#auth').hidden=!!ok;$('#app').hidden=!ok;
+if(!ok){note($('#am'),u?'Esta cuenta es de cliente y no tiene acceso al panel. Cierra sesión en la tienda y entra con una cuenta de personal.':'');return}
+const A=u.role==='admin';$('#who').textContent=u.name+' · '+(A?'dueño':'personal');$('#tS').hidden=!A;go(A?'S':'P');
+timer=setInterval(()=>{pull();if(tab==='S')stats()},20000)}
+const fail=x=>{if(x.status===401||x.status===403){localStorage.removeItem('token');localStorage.removeItem('me');show();note($('#am'),'Tu sesión terminó o ya no tienes permisos.')}else note($('#pm'),x.message)};
+function go(t){tab=t;$$('[data-t]').forEach(b=>b.className='b'+(b.dataset.t===t?'':' g'));note($('#pm'),'');({S:stats,P:pull,M:menu})[t]()}
+$$('[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function beep(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();c.close()},300)}catch{}}
+
+/* Pedidos */
+const NEXT={pendiente:['preparando','Empezar a preparar'],pagado:['preparando','Empezar a preparar'],preparando:['listo','Marcar listo'],listo:['entregado','Marcar entregado']},ACT=['pendiente','pagado','preparando','listo'];
+async function pull(){try{all=await api('/admin/orders');
+const nw=all.filter(x=>['pendiente','pagado'].includes(x.status)).map(x=>x.id);
+if(known&&nw.some(i=>!known.has(i))){beep();if(tab==='P'){note($('#pm'),'🔔 ¡Nuevo pedido!');setTimeout(()=>note($('#pm'),''),6000)}}
+known=new Set(nw);if(tab==='P')drawOrders()}catch(x){fail(x)}}
+const hora=c=>new Date(c.replace(' ','T')+'Z').toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+const card=x=>{const n=NEXT[x.status];return `<div class="c o ${x.status}"><b>#${x.id}</b> · ${hora(x.created)} · <span class="st">${x.status}</span> · <b>${$m(x.total)}</b><br>
+${esc(x.name)} · <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a><br>${x.items.map(i=>`<b>${i.qty}×</b> ${esc(i.name)}${i.opts?` <small>(${esc(i.opts)})</small>`:''}`).join('<br>')}<br>
+<small>${x.delivery==='domicilio'?'🛵 '+esc(x.address):'🏪 Recoge en tienda'} · ${esc(x.pay)}</small>${x.status==='cancelado'&&x.mp_payment_id?'<br><b>⚠ Pagó en línea: reembolsa en Mercado Pago</b>':''}
+<div class="tabs">${n?`<button class="b o" data-id="${x.id}" data-n="${n[0]}">${n[1]}</button>`:''}${['pendiente','pagado','preparando'].includes(x.status)?`<button class="b g" data-id="${x.id}" data-n="cancelado">Cancelar</button>`:''}</div></div>`};
+function drawOrders(){const hoy=all.filter(x=>x.today&&!['cancelado','error_pago'].includes(x.status)).length,act=all.filter(x=>ACT.includes(x.status)),
+list=filt==='act'?act:filt==='hoy'?all.filter(x=>x.today):all;
+$('#L').innerHTML=`<div class="k"><div class="c"><small>Pedidos hoy</small><h2>${hoy}</h2></div><div class="c"><small>Por atender</small><h2>${act.length}</h2></div></div>
+<div class="tabs">${[['act','Por atender'],['hoy','Hoy'],['all','Todos']].map(([k,t])=>`<button class="b${filt===k?'':' g'}" data-f="${k}">${t}</button>`).join('')}</div>`+(list.map(card).join('')||'<p>No hay pedidos aquí.</p>');
+$$('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;drawOrders()});
+$$('[data-n]').forEach(b=>b.onclick=()=>setSt(b.dataset.id,b.dataset.n))}
+async function setSt(id,s){if(s==='cancelado'&&!confirm('¿Cancelar el pedido #'+id+'?'))return;try{await api('/admin/orders/'+id,{method:'PATCH',body:JSON.stringify({status:s})});pull()}catch(x){fail(x)}}
+
+/* Resumen (dueño) */
+const bars=(rows,f=v=>v)=>{const mx=Math.max(1,...rows.map(r=>r.v));return '<div class="bars">'+rows.map(r=>`<div class="bc"><small>${r.v?f(r.v):''}</small><div class="bw"><i style="height:${Math.round(r.v/mx*100)}%"></i></div><small>${r.l}</small></div>`).join('')+'</div>'};
+const hbars=rows=>{const mx=Math.max(1,...rows.map(r=>r.v));return rows.map(r=>`<div class="hb"><span>${esc(r.l)}</span><div><i style="width:${r.v/mx*100}%"></i></div><b>${r.v}</b></div>`).join('')||'<p>Aún no hay datos.</p>'};
+async function stats(){try{const s=await api('/admin/stats'),hs=s.hours.map(h=>h.h),lo=Math.min(13,...hs),hi=Math.max(22,...hs),hm=Object.fromEntries(s.hours.map(h=>[h.h,h.n])),H=[];
+for(let h=lo;h<=hi;h++)H.push({l:h,v:hm[h]||0});
+$('#L').innerHTML=`<div class="k"><div class="c"><small>Pedidos hoy</small><h2>${s.orders}</h2></div><div class="c"><small>Ventas hoy</small><h2>${$m(s.revenue)}</h2></div>
+<div class="c"><small>Ganancia estimada</small><h2>${s.costsSet?$m(s.profit):'—'}</h2></div><div class="c"><small>Ticket promedio</small><h2>${s.orders?$m(s.revenue/s.orders):'—'}</h2></div></div>
+${s.costsSet?'':'<p class="m">Para ver tu ganancia real, captura el costo de cada producto en la pestaña Menú.</p>'}
+<div class="c"><h3>Pedidos por hora (hoy)</h3>${bars(H)}</div>
+<div class="c"><h3>Ventas · últimos 7 días</h3>${bars(s.days.map(d=>({l:new Date(d.d+'T12:00').toLocaleDateString('es-MX',{weekday:'short'}),v:d.rev})),$m)}</div>
+<div class="c"><h3>Más vendidos (7 días)</h3>${hbars(s.top.map(t=>({l:t.name,v:t.v})))}</div>
+<div class="c"><h3>Formas de pago (7 días)</h3>${hbars(s.pay.map(t=>({l:t.name,v:t.v})))}</div>
+<small>Ventas = pedidos no cancelados. Ganancia = ventas − costos capturados.</small>`}catch(x){fail(x)}}
+
+/* Menú: agotados (todos) y precios/costos (dueño) */
+const ob=x=>(x.opts||[]).filter(g=>g.ch.length>1).map(g=>`<div class="ob"><small>${esc(g.g)} (marca los agotados):</small> `+g.ch.map(c=>`<label><input type="checkbox" data-og="${x.id}" data-g="${esc(g.g)}" data-n="${esc(c.n)}" ${c.so?'checked':''}> ${esc(c.n)}</label>`).join('')+'</div>').join('');
+async function menu(){try{const m=await api('/admin/menu'),A=ld('me').role==='admin';
+$('#L').innerHTML=`<div class="c"><p><small>${A?'Precio y costo en pesos. ':''}«Agotado» se guarda al instante y el cliente ya no puede pedirlo.</small></p>`+m.map(x=>`<div class="r"><span>${esc(x.emoji)} ${esc(x.name)}</span>
+${A?`$<input type="number" min="1" max="5000" value="${x.price}" data-p="${x.id}" aria-label="Precio"> <input type="number" min="0" max="5000" value="${x.cost}" data-k="${x.id}" placeholder="costo" aria-label="Costo">
+<label><input type="checkbox" data-v="${x.id}" ${x.active?'checked':''}> visible</label>`:''}
+<label><input type="checkbox" data-so="${x.id}" ${x.sold_out?'checked':''}> agotado</label>${A?`<button class="b" data-s="${x.id}">Guardar</button>`:''}${ob(x)}</div>`).join('')+'</div>';
+$$('[data-og]').forEach(c=>c.onchange=()=>api('/admin/menu/'+c.dataset.og+'/option',{method:'PATCH',body:JSON.stringify({g:c.dataset.g,n:c.dataset.n,sold_out:c.checked})}).catch(x=>{c.checked=!c.checked;fail(x)}));
+$$('[data-so]').forEach(c=>c.onchange=()=>api('/admin/menu/'+c.dataset.so+'/soldout',{method:'PATCH',body:JSON.stringify({sold_out:c.checked})}).catch(x=>{c.checked=!c.checked;fail(x)}));
+$$('[data-s]').forEach(b=>b.onclick=async()=>{const i=b.dataset.s,q=a=>document.querySelector(`[data-${a}="${i}"]`);
+try{await api('/admin/menu/'+i,{method:'PATCH',body:JSON.stringify({price:q('p').value,cost:q('k').value,active:q('v').checked})});b.textContent='✓';setTimeout(()=>b.textContent='Guardar',1200)}catch(x){fail(x)}})}catch(x){fail(x)}}
+show();
+</script></body></html>
