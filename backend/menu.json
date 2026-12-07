@@ -1,0 +1,196 @@
+[
+ {
+  "id": 1,
+  "name": "Banderilla Coreana",
+  "cat": "Coreano",
+  "price": 55,
+  "emoji": "🌭",
+  "color": "#FFC83D",
+  "descr": "Corn dog coreano crujiente. Elige tu tipo y tu aderezo.",
+  "img": "img/banderilla.jpg",
+  "opts": [
+   {
+    "g": "Tipo",
+    "req": 1,
+    "max": 1,
+    "ch": [
+     {
+      "n": "Clásica (panko)",
+      "p": 0
+     },
+     {
+      "n": "Papa",
+      "p": 5
+     },
+     {
+      "n": "Cheetos",
+      "p": 10
+     }
+    ]
+   },
+   {
+    "g": "Aderezo",
+    "req": 1,
+    "max": 1,
+    "ch": [
+     {
+      "n": "Mostaza",
+      "p": 0
+     },
+     {
+      "n": "Queso cheddar",
+      "p": 0
+     },
+     {
+      "n": "Cátsup",
+      "p": 0
+     },
+     {
+      "n": "Mostaza y cátsup",
+      "p": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "name": "Tteokbokki",
+  "cat": "Coreano",
+  "price": 95,
+  "emoji": "🍢",
+  "color": "#F4608E",
+  "descr": "Pastelitos de arroz en salsa picosita con huevo cocido.",
+  "img": "img/tteokbokki.jpg",
+  "opts": []
+ },
+ {
+  "id": 4,
+  "name": "Ramen coreano",
+  "cat": "Coreano",
+  "price": 130,
+  "emoji": "🍜",
+  "color": "#FF7F46",
+  "descr": "Ramen con huevo. Elige tu sabor y tu acompañamiento.",
+  "opts": [
+   {
+    "g": "Sabor",
+    "req": 1,
+    "max": 1,
+    "ch": [
+     {
+      "n": "Picoso",
+      "p": 0
+     },
+     {
+      "n": "Cheese",
+      "p": 0
+     }
+    ]
+   },
+   {
+    "g": "Acompañamiento",
+    "req": 1,
+    "max": 1,
+    "ch": [
+     {
+      "n": "Dumplings",
+      "p": 0
+     },
+     {
+      "n": "Salchicha asada",
+      "p": 0
+     },
+     {
+      "n": "Carne",
+      "p": 0
+     },
+     {
+      "n": "Banderilla",
+      "p": 15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "name": "Alitas con papas",
+  "cat": "Coreano",
+  "price": 120,
+  "emoji": "🍗",
+  "color": "#F4608E",
+  "descr": "Alitas crujientes glaseadas con papas corrugadas.",
+  "opts": []
+ },
+ {
+  "id": 7,
+  "name": "Esquiton",
+  "cat": "Antojos",
+  "price": 80,
+  "emoji": "🔥",
+  "color": "#BFE4F8",
+  "descr": "Sabritas, esquite y queso con salsa y limón.",
+  "opts": []
+ },
+ {
+  "id": 8,
+  "name": "Greñuda",
+  "cat": "Antojos",
+  "price": 85,
+  "emoji": "🍲",
+  "color": "#FFC83D",
+  "descr": "Maruchan con montones de queso y salsa.",
+  "opts": []
+ },
+ {
+  "id": 9,
+  "name": "Antojo con todo",
+  "cat": "Antojos",
+  "price": 110,
+  "emoji": "🌶️",
+  "color": "#FF7F46",
+  "descr": "Elote, Maruchan, botanas y queso. El antojo perfecto.",
+  "opts": []
+ },
+ {
+  "id": 10,
+  "name": "Elote en vaso",
+  "cat": "Antojos",
+  "price": 45,
+  "emoji": "🌽",
+  "color": "#BFE4F8",
+  "descr": "Esquites con mayonesa, queso, chile y limón.",
+  "opts": []
+ },
+ {
+  "id": 11,
+  "name": "Frappé",
+  "cat": "Bebidas",
+  "price": 65,
+  "emoji": "🥤",
+  "color": "#BFE4F8",
+  "descr": "Cremoso, crunchy y 100% antojable. Elige tu sabor.",
+  "opts": [
+   {
+    "g": "Sabor",
+    "req": 1,
+    "max": 1,
+    "ch": [
+     {
+      "n": "Oreo",
+      "p": 0
+     },
+     {
+      "n": "Galleta",
+      "p": 0
+     },
+     {
+      "n": "Morado con chispas",
+      "p": 0
+     }
+    ]
+   }
+  ]
+ }
+]
