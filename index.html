@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pal Sr Antojo · K-food, esquites y más</title>
+<meta name="theme-color" content="#FF7F46">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FF7F46;--sky:#BFE4F8;--br:#4B2415;--ye:#FFC83D;--pk:#F4608E;--bl:#1F5FD6;--cr:#FFF6EC;
+--d:'Baloo 2',system-ui,sans-serif;--b:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:400 1rem/1.55 var(--b);background:var(--sky);color:var(--br);padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:var(--d);line-height:1.02}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.btn{border:0;border-radius:99px;padding:.7rem 1.4rem;font-weight:800;cursor:pointer;background:var(--br);color:#fff;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.or{background:var(--or)}.btn.ye{background:var(--ye);color:var(--br)}.btn.ghost{background:transparent;border:2px solid var(--br);color:var(--br)}
+.wrap{max-width:1080px;margin:auto;padding:0 1.2rem}
+nav{position:sticky;top:0;z-index:20;background:var(--or);padding-top:env(safe-area-inset-top)}
+nav .wrap{display:flex;align-items:center;gap:1rem;height:60px}
+.logo{font:800 1.5rem var(--d);color:#fff;text-decoration:none;margin-right:auto;transform:rotate(-2deg)}
+nav a.l{color:#fff;font-weight:800;text-decoration:none}
+nav .ic{background:#fff;color:var(--br);border:0;border-radius:99px;padding:.45rem .9rem;font-weight:800;cursor:pointer}
+#cc{background:var(--br);color:#fff;border-radius:99px;padding:0 .5rem;margin-left:.3rem}
+@media(max-width:640px){nav a.l{display:none}}
+.hero{padding:3rem 0 2rem;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:2rem;align-items:center}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+.hero h1{font-size:clamp(3.2rem,11vw,6.6rem);color:var(--bl);letter-spacing:-.02em;transform:rotate(-3deg);text-shadow:4px 4px 0 var(--ye)}
+.hero h1 span{display:block;color:var(--pk);text-shadow:4px 4px 0 #fff}
+.hero p{font-size:1.2rem;max-width:30ch;margin:1.5rem 0}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.plate{background:var(--or);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(6rem,22vw,11rem);border:10px solid #fff;box-shadow:12px 12px 0 var(--br);animation:wob 1.2s ease-out}
+@keyframes wob{from{transform:rotate(-40deg) scale(.5);opacity:0}}
+.plate small{position:absolute;font:800 1rem var(--d);background:var(--ye);padding:.3rem .8rem;border-radius:99px;transform:rotate(8deg);margin-top:11rem}
+.mq{background:var(--br);color:var(--ye);overflow:hidden;white-space:nowrap;font:800 1.4rem var(--d);padding:.5rem 0;transform:rotate(-1deg);margin:1.5rem -1rem}
+.mq div{display:inline-block;animation:mq 25s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:3rem 0}
+h2{font-size:clamp(2.2rem,6vw,3.4rem);margin-bottom:1rem;color:var(--bl)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tabs button{border:2px solid var(--br);background:transparent;border-radius:99px;padding:.4rem 1rem;font-weight:800;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--br);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+.it{background:var(--cr);border-radius:28px 28px 28px 6px;overflow:hidden;display:flex;flex-direction:column;border:2px solid var(--br)}
+.it:nth-child(3n+2){border-radius:28px 6px 28px 28px}
+.it .em{font-size:4.2rem;text-align:center;padding:1.2rem 0;background:var(--c,var(--ye))}
+.it .in{padding:1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.it h3{font-size:1.4rem}.it p{font-size:.92rem;flex:1}
+.it .pr{display:flex;justify-content:space-between;align-items:center}
+.it .pr b{font:800 1.5rem var(--d);color:var(--or)}
+.about{background:var(--or);color:#fff}
+.about h2{color:#fff}
+.about .wrap{display:grid;gap:2rem}
+@media(min-width:820px){.about .wrap{grid-template-columns:1fr 1fr}}
+.card{background:var(--cr);color:var(--br);border-radius:24px;padding:1.4rem;border:2px solid var(--br)}
+.card li{list-style:none;padding:.25rem 0}
+.map{border:0;width:100%;height:240px;border-radius:16px;margin-top:1rem;background:var(--sky)}
+.dir{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}.dir a{text-decoration:none}
+.plate{overflow:hidden}.plate img{width:100%;height:100%;object-fit:cover}.plate img.logo{width:78%;height:auto;object-fit:contain}
+.btn:disabled{opacity:.5;cursor:not-allowed}.pm label.off{opacity:.5}.it.so .em{filter:grayscale(1);opacity:.6}
+.st{display:inline-block;padding:.1rem .7rem;border-radius:99px;font-weight:800;font-size:.85rem;background:var(--ye)}.st.listo,.st.entregado,.st.pagado{background:#8fe3a8}.st.cancelado{background:#f3a3a3}
+.oc{background:#fff;border:2px solid var(--br);border-radius:16px;padding:.8rem;margin:.7rem 0;line-height:1.7}
+.it .em{padding:0;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}.it .em img{width:100%;height:100%;object-fit:cover}
+.pan h4{font:800 1.1rem var(--d);margin-top:.9rem}.oimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:.6rem 0}
+footer{text-align:center;padding:2rem 1rem;font-weight:700}
+.ov{position:fixed;inset:0;background:#4b241599;z-index:40;display:none;justify-content:flex-end;align-items:stretch}
+.ov.on{display:flex}
+.ov.mid{justify-content:center;align-items:center;padding:1rem}
+.pan{background:var(--cr);width:min(420px,100%);padding:1.4rem;overflow:auto;animation:sl .25s}
+.ov.mid .pan{border-radius:28px;max-height:92vh;border:3px solid var(--br)}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.pan h2{font-size:2rem}
+.x{float:right;background:none;border:0;font-size:1.6rem;cursor:pointer}
+.row{display:flex;gap:.6rem;align-items:center;padding:.6rem 0;border-bottom:1px dashed #4b241555}
+.row span:first-child{font-size:1.8rem}.row .n{flex:1;font-weight:800}
+.q button{width:28px;height:28px;border-radius:50%;border:2px solid var(--br);background:#fff;cursor:pointer;font-weight:800}
+.tot{display:flex;justify-content:space-between;font:800 1.5rem var(--d);padding:1rem 0}
+label{display:block;font-weight:800;font-size:.9rem;margin-top:.8rem}
+input,select{width:100%;padding:.65rem .8rem;border-radius:14px;border:2px solid var(--br);background:#fff}
+.pm{display:grid;gap:.4rem;margin-top:.4rem}
+.pm label{display:flex;gap:.6rem;align-items:center;margin:0;border:2px solid var(--br);padding:.6rem;border-radius:14px;background:#fff;font-weight:700}
+.pm input{width:auto}
+.msg{margin-top:.8rem;padding:.6rem .8rem;border-radius:14px;background:var(--ye);font-weight:700;display:none}
+.msg.on{display:block}
+.sw{display:flex;gap:.5rem;margin:.8rem 0}.sw button{flex:1}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--br);color:#fff;padding:.7rem 1.2rem;border-radius:99px;font-weight:800;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#inicio">Pal Sr Antojo</a>
+<a class="l" href="#menu">Menú</a><a class="l" href="#nosotros">Nosotros</a>
+<button class="ic" id="bOrd" hidden>Mis pedidos</button>
+<button class="ic" id="bAcc">Entrar</button>
+<button class="ic" id="bCart" aria-label="Abrir carrito">🛒<span id="cc">0</span></button>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="wrap">
+<div>
+<h1>¡Antojo <span>con todo!</span></h1>
+<p>Aquí cumplimos tu Sr Antojo: K-food, esquites y mucho queso. Pide desde tu celular.</p>
+<div class="cta"><a class="btn or" href="#menu" style="text-decoration:none">Ver menú</a><button class="btn ghost" id="bInst" hidden>Instalar app</button></div>
+</div>
+<div style="position:relative;display:grid;justify-items:center"><div class="plate"><img id="heroImg" src="img/hero.jpg" alt="Pal Sr Antojo"></div></div>
+</div>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+</header>
+
+<main>
+<section id="menu"><div class="wrap">
+<h2>El menú</h2>
+<div class="tabs" id="tabs" role="group" aria-label="Categorías"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="about" id="nosotros"><div class="wrap">
+<div>
+<h2>Un año contigo</h2>
+<p>Pal Sr Antojo nació para cumplir esos antojos que no avisan: la dulzura picosita de la comida coreana mezclada con el sabor de siempre de los esquites y las botanas mexicanas. Cada pedido se prepara al momento, con ingredientes frescos y de calidad.</p>
+<p style="margin-top:1rem">Cumplimos nuestro primer aniversario y crecimos gracias a ti. ¡Gracias por cada antojo!</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.8rem">Ven a vernos</h3>
+<ul style="margin-top:.6rem">
+<li>📍 Avenida 2 calle 3 20-207, 94915 Cuitláhuac, Veracruz</li>
+<li>⏰ Jueves a martes · 1:00 pm a 10:00 pm</li>
+<li>🚫 Miércoles cerrado</li>
+<li>💬 <a href="https://wa.me/522711250985" style="color:var(--bl);font-weight:800">WhatsApp 271 125 0985</a></li>
+<li>📸 <a href="https://instagram.com/palsrantojo" style="color:var(--bl);font-weight:800">@palsrantojo</a></li>
+</ul>
+<iframe class="map" title="Mapa de Pal Sr Antojo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Avenida+2+calle+3+20-207+94915+Cuit%C3%A1huac+Veracruz&output=embed"></iframe>
+<div class="dir"><a class="btn or" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Avenida+2+calle+3+20-207+94915+Cuit%C3%A1huac+Veracruz">Cómo llegar</a>
+<a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=Avenida%202%20calle%203%2020-207%20Cuit%C3%A1huac%20Veracruz&navigate=yes">Abrir en Waze</a></div></div>
+</div></section>
+</main>
+<footer>Hecho con ❤️ y mucho queso · Pal Sr Antojo</footer>
+
+<!-- Mis pedidos -->
+<div class="ov" id="oOrd"><div class="pan"><button class="x" data-close aria-label="Cerrar">×</button><h2>Mis pedidos</h2>
+<p><small>Puedes cancelar durante los primeros 5 minutos.</small></p><div id="ordL"></div></div></div>
+
+<!-- Variantes -->
+<div class="ov mid" id="oOpt"><div class="pan">
+<button class="x" data-close aria-label="Cerrar">×</button>
+<div id="oBody"></div><p class="msg" id="oMsg"></p>
+<button class="btn or" id="oAdd" style="width:100%;margin-top:1rem"></button>
+</div></div>
+
+<!-- Carrito -->
+<div class="ov" id="oCart"><div class="pan">
+<button class="x" data-close aria-label="Cerrar">×</button>
+<h2>Tu carrito</h2><div id="cl"></div>
+<div class="tot"><span>Total</span><span id="ct">$0</span></div>
+<button class="btn or" id="bGo" style="width:100%">Ir a pagar</button>
+</div></div>
+
+<!-- Pago -->
+<div class="ov mid" id="oPay"><div class="pan">
+<button class="x" data-close aria-label="Cerrar">×</button>
+<h2>Finalizar pedido</h2>
+<form id="fPay">
+<label>Nombre<input id="pn" required autocomplete="name"></label>
+<label>Teléfono<input id="pt" type="tel" required autocomplete="tel"></label>
+<label>Entrega
+<select id="pe"><option value="recoger">Paso a recoger</option><option value="domicilio">A domicilio (Cuitláhuac)</option></select></label>
+<label id="lDir" hidden>Dirección<input id="pd" autocomplete="street-address"></label>
+<label>Forma de pago</label>
+<div class="pm">
+<label><input type="radio" name="pm" value="tarjeta" checked> 💳 Tarjeta (pago en línea)</label>
+<label><input type="radio" name="pm" value="efectivo"> 💵 Efectivo al recibir</label>
+<label><input type="radio" name="pm" value="transferencia"> 🏦 Transferencia</label>
+</div>
+<div class="tot"><span>A pagar</span><span id="pTot"></span></div>
+<button class="btn or" style="width:100%" id="bPay">Confirmar y pagar</button>
+<p class="msg" id="pMsg"></p>
+</form></div></div>
+
+<!-- Cuenta -->
+<div class="ov mid" id="oAcc"><div class="pan">
+<button class="x" data-close aria-label="Cerrar">×</button>
+<div id="accIn">
+<h2 id="aT">Entra a tu cuenta</h2>
+<div class="sw"><button class="btn" id="tLog">Iniciar sesión</button><button class="btn ghost" id="tSign">Crear cuenta</button></div>
+<form id="fAcc">
+<label id="lN" hidden>Nombre<input id="an" autocomplete="name"></label>
+<label>Correo<input id="ae" type="email" required autocomplete="email"></label>
+<label>Contraseña<input id="ap" type="password" minlength="6" required autocomplete="current-password"></label>
+<button class="btn or" style="width:100%;margin-top:1rem" id="aB">Entrar</button>
+<p class="msg" id="aM"></p>
+</form></div>
+<div id="accOut" hidden>
+<h2 id="hi"></h2><p style="margin:.6rem 0">Tus pedidos recientes:</p><div id="ords"></div>
+<button class="btn" id="bOut" style="margin-top:1rem">Cerrar sesión</button>
+</div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== CONFIGURACIÓN ===== */
+const CONFIG={
+  whatsapp:'522711250985',
+  apiUrl:'http://localhost:3000', // Al publicar, cambia por la URL real de tu backend
+  // URL de tu backend que crea la sesión de pago (Stripe/Mercado Pago) y responde {url}.
+  // Si está vacío, la app funciona en modo demostración.
+  checkoutEndpoint:''
+};
+const MENU=[{"id": 1, "n": "Banderilla Coreana", "c": "Coreano", "p": 55, "e": "🌭", "bg": "#FFC83D", "d": "Corn dog coreano crujiente. Elige tu tipo y tu aderezo.", "img": "img/banderilla.jpg", "o": [{"g": "Tipo", "req": 1, "max": 1, "ch": [{"n": "Clásica (panko)", "p": 0}, {"n": "Papa", "p": 5}, {"n": "Cheetos", "p": 10}]}, {"g": "Aderezo", "req": 1, "max": 1, "ch": [{"n": "Mostaza", "p": 0}, {"n": "Queso cheddar", "p": 0}, {"n": "Cátsup", "p": 0}, {"n": "Mostaza y cátsup", "p": 0}]}]}, {"id": 3, "n": "Tteokbokki", "c": "Coreano", "p": 95, "e": "🍢", "bg": "#F4608E", "d": "Pastelitos de arroz en salsa picosita con huevo cocido.", "img": "img/tteokbokki.jpg", "o": []}, {"id": 4, "n": "Ramen coreano", "c": "Coreano", "p": 130, "e": "🍜", "bg": "#FF7F46", "d": "Ramen con huevo. Elige tu sabor y tu acompañamiento.", "img": "", "o": [{"g": "Sabor", "req": 1, "max": 1, "ch": [{"n": "Picoso", "p": 0}, {"n": "Cheese", "p": 0}]}, {"g": "Acompañamiento", "req": 1, "max": 1, "ch": [{"n": "Dumplings", "p": 0}, {"n": "Salchicha asada", "p": 0}, {"n": "Carne", "p": 0}, {"n": "Banderilla", "p": 15}]}]}, {"id": 6, "n": "Alitas con papas", "c": "Coreano", "p": 120, "e": "🍗", "bg": "#F4608E", "d": "Alitas crujientes glaseadas con papas corrugadas.", "img": "", "o": []}, {"id": 7, "n": "Esquiton", "c": "Antojos", "p": 80, "e": "🔥", "bg": "#BFE4F8", "d": "Sabritas, esquite y queso con salsa y limón.", "img": "", "o": []}, {"id": 8, "n": "Greñuda", "c": "Antojos", "p": 85, "e": "🍲", "bg": "#FFC83D", "d": "Maruchan con montones de queso y salsa.", "img": "", "o": []}, {"id": 9, "n": "Antojo con todo", "c": "Antojos", "p": 110, "e": "🌶️", "bg": "#FF7F46", "d": "Elote, Maruchan, botanas y queso. El antojo perfecto.", "img": "", "o": []}, {"id": 10, "n": "Elote en vaso", "c": "Antojos", "p": 45, "e": "🌽", "bg": "#BFE4F8", "d": "Esquites con mayonesa, queso, chile y limón.", "img": "", "o": []}, {"id": 11, "n": "Frappé", "c": "Bebidas", "p": 65, "e": "🥤", "bg": "#BFE4F8", "d": "Cremoso, crunchy y 100% antojable. Elige tu sabor.", "img": "", "o": [{"g": "Sabor", "req": 1, "max": 1, "ch": [{"n": "Oreo", "p": 0}, {"n": "Galleta", "p": 0}, {"n": "Morado con chispas", "p": 0}]}]}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const $$m=n=>'$'+n.toLocaleString('es-MX');
+const ld=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let cart=ld('cart2',[]),cat='Todo',mode='log';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
+const open=id=>$(id).classList.add('on'),close=()=>$$('.ov').forEach(o=>o.classList.remove('on'));
+$$('[data-close]').forEach(b=>b.onclick=close);
+$$('.ov').forEach(o=>o.onclick=e=>{if(e.target===o)close()});
+addEventListener('keydown',e=>e.key==='Escape'&&close());
+
+/* Menú */
+$('#mq').innerHTML=('Banderilla Coreana ✦ Esquites ✦ Ramen ✦ Tteokbokki ✦ Frappés ✦ ').repeat(8);
+const cats=['Todo',...new Set(MENU.map(m=>m.c))];
+const price=(m,sel)=>m.p+(m.o||[]).reduce((s,g,gi)=>s+(sel[gi]||[]).reduce((t,ci)=>t+(g.ch[ci]?.p||0),0),0);
+const label=(m,sel)=>(m.o||[]).map((g,gi)=>(sel[gi]||[]).length?g.g+': '+sel[gi].map(ci=>g.ch[ci].n).join(', '):'').filter(Boolean).join(' · ');
+function drawTabs(){$('#tabs').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+$$('#tabs button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;drawTabs();drawGrid()})}
+function drawGrid(){$('#grid').innerHTML=MENU.filter(m=>cat==='Todo'||m.c===cat).map(m=>{const v=m.o&&m.o.length;return `
+<article class="it${m.so?' so':''}"><div class="em" style="--c:${m.bg}">${m.img?`<img src="${m.img}" alt="${m.n}" loading="lazy">`:`<span aria-hidden="true">${m.e}</span>`}</div><div class="in"><h3>${m.n}</h3><p>${m.d}</p>
+<div class="pr"><b>${v?'Desde ':''}${$$m(m.p)}</b><button class="btn or" data-a="${m.id}" ${m.so?'disabled':''}>${m.so?'Agotado':v?'Elegir':'Agregar'}</button></div></div></article>`}).join('');
+$$('[data-a]').forEach(b=>b.onclick=()=>{const m=MENU.find(x=>x.id==b.dataset.a);if(m.o&&m.o.length)openOpt(m);else{add(m.id,{},1);toast('Agregado al carrito')}})}
+
+/* Variantes */
+let cur,csel;
+function openOpt(m){cur=m;csel={};
+$('#oBody').innerHTML=`${m.img?`<img class="oimg" src="${m.img}" alt="">`:''}<h2>${m.n}</h2><p>${m.d}</p>`+m.o.map((g,gi)=>`<h4>${g.g}${g.req?'':' (opcional)'}${g.max>1?' · hasta '+g.max:''}</h4><div class="pm">`+g.ch.map((c,ci)=>`<label class="${c.so?'off':''}"><input type="${g.max>1?'checkbox':'radio'}" name="g${gi}" data-g="${gi}" data-c="${ci}" ${c.so?'disabled':''}> ${c.n}${c.so?' <small>(agotado)</small>':''}${c.p?` <small>+${$$m(c.p)}</small>`:''}</label>`).join('')+'</div>').join('');
+$('#oMsg').classList.remove('on');upd();open('#oOpt');
+$$('#oBody input').forEach(i=>i.onchange=()=>{const g=+i.dataset.g,c=+i.dataset.c,mx=cur.o[g].max||1;let a=csel[g]||[];
+if(mx>1){if(i.checked&&a.length>=mx){i.checked=false;return toast('Máximo '+mx)}a=i.checked?[...a,c]:a.filter(x=>x!==c)}else a=[c];
+csel[g]=a.sort((x,y)=>x-y);upd()})}
+function upd(){$('#oAdd').textContent='Agregar · '+$$m(price(cur,csel))}
+$('#oAdd').onclick=()=>{const k=cur.o.findIndex((g,gi)=>g.req&&!(csel[gi]||[]).length);
+if(k>=0){const M=$('#oMsg');M.textContent='Elige una opción de: '+cur.o[k].g;M.classList.add('on');return}
+add(cur.id,csel,1);close();toast('Agregado al carrito')};
+
+/* Carrito */
+const key=(id,sel)=>id+':'+JSON.stringify(sel);
+function add(id,sel,d){const k=key(id,sel),l=cart.find(x=>x.k===k);
+if(l){l.q+=d;if(l.q<=0)cart=cart.filter(x=>x!==l)}else if(d>0)cart.push({k,id,sel,q:d});sv('cart2',cart);drawCart()}
+const total=()=>cart.reduce((s,l)=>{const m=MENU.find(x=>x.id==l.id);return s+(m?price(m,l.sel)*l.q:0)},0);
+function drawCart(){cart=cart.filter(l=>MENU.some(m=>m.id==l.id));
+$('#cc').textContent=cart.reduce((s,l)=>s+l.q,0);
+$('#cl').innerHTML=cart.length?cart.map((l,i)=>{const m=MENU.find(x=>x.id==l.id),lb=label(m,l.sel);return `<div class="row"><span>${m.e}</span><span class="n">${m.n}<br><small>${lb?lb+' · ':''}${$$m(price(m,l.sel))}</small></span>
+<span class="q"><button data-m="${i}" aria-label="Quitar uno">−</button> ${l.q} <button data-p="${i}" aria-label="Agregar uno">+</button></span></div>`}).join(''):'<p style="padding:1rem 0">Tu carrito está vacío. Agrega un antojo del menú.</p>';
+$('#ct').textContent=$$m(total());$('#bGo').disabled=!cart.length;
+$$('[data-m]').forEach(b=>b.onclick=()=>{const l=cart[+b.dataset.m];add(l.id,l.sel,-1)});$$('[data-p]').forEach(b=>b.onclick=()=>{const l=cart[+b.dataset.p];add(l.id,l.sel,1)})}
+$('#bCart').onclick=()=>open('#oCart');
+
+/* Cuenta (demo local: sin servidor) */
+const users=()=>ld('users',{}),me=()=>ld('me',null);
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function setMode(m){mode=m;$('#lN').hidden=m==='log';$('#an').required=m==='sign';$('#aB').textContent=m==='log'?'Entrar':'Crear cuenta';
+$('#tLog').className='btn'+(m==='log'?'':' ghost');$('#tSign').className='btn'+(m==='sign'?'':' ghost');
+$('#ap').autocomplete=m==='log'?'current-password':'new-password'}
+$('#tLog').onclick=()=>setMode('log');$('#tSign').onclick=()=>setMode('sign');
+function drawAcc(){const u=me();$('#accIn').hidden=!!u;$('#accOut').hidden=!u;$('#bAcc').textContent=u?'Hola, '+u.name.split(' ')[0]:'Entrar';
+if(u){$('#hi').textContent='¡Hola, '+u.name+'!';const o=ld('orders',[]).filter(x=>x.email===u.email).slice(-5).reverse();
+$('#ords').innerHTML=o.length?o.map(x=>`<div class="row"><span class="n">${new Date(x.t).toLocaleDateString('es-MX')} · ${x.pm}</span><b>${$$m(x.total)}</b></div>`).join(''):'<p>Aún no tienes pedidos.</p>'}}
+$('#fAcc').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim().toLowerCase(),h=await hash($('#ap').value),U=users(),M=$('#aM');
+const err=t=>{M.textContent=t;M.classList.add('on')};
+if(mode==='sign'){if(U[em])return err('Ese correo ya tiene cuenta. Inicia sesión.');U[em]={name:$('#an').value.trim(),h};sv('users',U)}
+else if(!U[em]||U[em].h!==h)return err('Correo o contraseña incorrectos.');
+sv('me',{email:em,name:U[em].name});M.classList.remove('on');e.target.reset();drawAcc();toast('Sesión iniciada')};
+$('#bOut').onclick=()=>{localStorage.removeItem('me');drawAcc()};
+$('#bAcc').onclick=()=>{drawAcc();open('#oAcc')};
+
+/* Pago */
+$('#bGo').onclick=()=>{close();const u=me();if(u){$('#pn').value=u.name}
+$('#pTot').textContent=$$m(total());$('#pMsg').classList.remove('on');open('#oPay')};
+$('#pe').onchange=e=>{$('#lDir').hidden=e.target.value!=='domicilio';$('#pd').required=e.target.value==='domicilio'};
+$('#fPay').onsubmit=async e=>{e.preventDefault();const pm=document.querySelector('[name=pm]:checked').value,M=$('#pMsg'),B=$('#bPay');
+const items=cart.map(l=>{const m=MENU.find(x=>x.id==l.id),lb=label(m,l.sel);return{name:m.n+(lb?' ('+lb+')':''),qty:l.q,price:price(m,l.sel)}});
+const order={t:Date.now(),email:me()?.email||'',name:$('#pn').value,tel:$('#pt').value,ent:$('#pe').value,dir:$('#pd').value,pm,items,total:total()};
+const say=t=>{M.textContent=t;M.classList.add('on')};
+if(pm==='tarjeta'&&CONFIG.checkoutEndpoint){B.disabled=true;say('Conectando con el pago seguro…');
+try{const r=await fetch(CONFIG.checkoutEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)});
+const j=await r.json();if(!j.url)throw 0;done(order);location.href=j.url;return}catch{B.disabled=false;return say('No pudimos iniciar el pago. Intenta de nuevo o elige otra forma de pago.')}}
+if(pm==='tarjeta')say('Modo demostración: aún no hay pasarela conectada. Tu pedido se envía por WhatsApp y el pago con tarjeta se coordina ahí.');
+const txt=`¡Hola Pal Sr Antojo! Quiero pedir:\n${items.map(i=>`• ${i.qty}× ${i.name}`).join('\n')}\nTotal: ${$$m(order.total)}\nNombre: ${order.name}\nTel: ${order.tel}\nEntrega: ${order.ent}${order.dir?' – '+order.dir:''}\nPago: ${pm}`;
+done(order);setTimeout(()=>{window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`,'_blank');close()},pm==='tarjeta'?2200:300)};
+function done(o){const L=ld('orders',[]);L.push(o);sv('orders',L);cart=[];sv('cart2',cart);drawCart();toast('¡Pedido recibido!')}
+
+/* PWA */
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#bInst').hidden=false});
+$('#bInst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('#bInst').hidden=true};
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+(()=>{const i=$('#heroImg'),L=['img/hero.png','img/hero.webp','img/carita.png'];let k=0;i.onerror=()=>{if(k<L.length){i.src=L[k++];if(L[k-1]==='img/carita.png')i.classList.add('logo')}}})();
+drawTabs();drawGrid();drawCart();drawAcc();setMode('log');
+</script>
+<script src="api.js"></script>
+</body>
+</html>
